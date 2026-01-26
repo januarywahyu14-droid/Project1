@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div id="app">
+        <!-- Start Overlay with Enhanced Animation -->
+        <div id="start-overlay"
+            style="position:fixed; top:0; left:0; width:100%; height:100%; background: linear-gradient(135deg, rgba(0,0,0,0.95), rgba(20,20,40,0.95)); z-index:9999; display:flex; justify-content:center; align-items:center; cursor:pointer; color:white; font-family: 'Playfair Display', serif; font-size: 2rem; flex-direction: column;">
+            
+            <!-- Animated Hearts -->
+            <div style="position: absolute; width: 100%; height: 100%; overflow: hidden; pointer-events: none;">
+                <div class="floating-heart" style="position: absolute; top: 20%; left: 10%; animation: floatHeart 4s ease-in-out infinite;">💕</div>
+                <div class="floating-heart" style="position: absolute; top: 60%; right: 15%; animation: floatHeart 3s ease-in-out infinite 1s;">💖</div>
+                <div class="floating-heart" style="position: absolute; bottom: 30%; left: 20%; animation: floatHeart 5s ease-in-out infinite 2s;">💗</div>
+                <div class="floating-heart" style="position: absolute; top: 40%; right: 30%; animation: floatHeart 3.5s ease-in-out infinite 0.5s;">💝</div>
+            </div>
+            
+            <div style="text-align: center; z-index: 10;">
+                <h1 style="font-size: 3rem; margin-bottom: 2rem; background: linear-gradient(45deg, #ff6b9d, #c44569, #ff6b9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3s ease-in-out infinite;">For You ❤️</h1>
+                <p style="margin-bottom: 1rem; text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);">Tap anywhere to start</p>
+                <div style="font-size: 1rem; margin-top: 1rem; opacity: 0.7; animation: pulse 2s ease-in-out infinite;">(Sound On 🎵)</div>
+                <div style="font-size: 0.8rem; margin-top: 2rem; opacity: 0.5; font-style: italic;">Made with ❤️</div>
+            </div>
+        </div>
+        <!-- Audio Control with Visualizer -->
+        <div class="audio-control hidden" id="audio-control">
+            <div class="music-visualizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <button id="toggle-sound" class="icon-btn" aria-label="Toggle Sound">
+                <svg class="icon-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="11 5 6 9 2 15 6 19 11 15 11 5" stroke-linecap="round" stroke-linejoin="round">
+                    </polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Intro Section -->
+        <section id="intro" class="screen active">
+            <div class="content-wrapper">
+                <h1 class="fade-in-text">Hello...</h1>
+                <p class="fade-in-text delay-1">I have something to tell you.</p>
+                <button id="start-btn" class="simple-btn fade-in-text delay-2">Will you listen?</button>
+            </div>
+        </section>
+
+        <!-- The Button Journey (Hesitation) -->
+        <section id="journey" class="screen">
+            <div class="floating-container" id="floating-buttons-area">
+                <!-- Buttons will be injected here via JS -->
+                <div class="center-instruction hint-text">Please...</div>
+            </div>
+        </section>
+
+        <!-- The Letter -->
+        <section id="letter" class="screen">
+            <div class="paper-container">
+                <!-- ENVELOPE WRAPPER for Animation -->
+                <div class="envelope">
+                    <div class="paper">
+                        <div class="paper-content">
+                            <div class="handwritten" id="typing-text">
+                                <!-- Text will be typed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reply Section (Initially Hidden) -->
+                <div id="reply-section" class="reply-container hidden-opacity">
+                    <p class="reply-prompt">Agar kuch kehna ho...</p>
+                    <textarea id="reply-input" placeholder="Likho yaha..." rows="3"></textarea>
+                    <button id="send-reply-btn" class="send-btn">Send Message</button>
+                    <p id="reply-status" class="status-msg"></p>
+                </div>
+            </div>
+
+            <!-- Love Section (Hidden until reply sent) -->
+            <div id="love-section" class="love-container hidden">
+                <button id="love-btn" class="heart-btn">
+                    I Love You
+                </button>
+                <div id="love-response" class="love-msg hidden"></div>
+            </div>
+
+            <!-- Choice Section (Final) -->
+            <div id="choice-section" class="screen hidden">
+                <h2 class="choice-title">Ek last time bol do...</h2>
+                <div class="choice-buttons">
+                    <button id="love-too-btn" class="simple-btn">I Love You ❤️</button>
+                    <button id="hate-btn" class="simple-btn hate-style">I Hate You 💔</button>
+                </div>
+                <div id="final-msg" class="hidden final-message-style"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden Video Player -->
+    <div id="player"></div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
